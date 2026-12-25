@@ -13,11 +13,58 @@ One command, no setup, no dependencies. Works on Linux, macOS and Windows 10/11.
 
 | You have | Try it once | Install it |
 |---|---|---|
-| Python 3.8+ | `uvx tinysanta` or `pipx run tinysanta` | `pip install tinysanta` |
+| Python 3.8+ | `uvx tinysanta` or `pipx run tinysanta` | `uv tool install tinysanta` or `pip install tinysanta` |
 | Node 16+ | `npx tinysanta` | `npm install -g tinysanta` |
 
 Both packages draw the same scenes and play the same songs. If you install both, whichever comes first
 on your PATH runs.
+
+## Using uv and Python
+
+[uv](https://docs.astral.sh/uv/) installs Python and manages Python tools for you, so you don't need to
+set up a virtualenv. Install uv once:
+
+```bash
+# macOS / Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+# Windows (PowerShell)
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Run without installing anything globally:
+
+```bash
+uvx tinysanta                       # one-off run
+uvx tinysanta tour --look ascii     # any flags work the same way
+```
+
+Or install the `tinysanta` command on your PATH:
+
+```bash
+uv tool install tinysanta
+uv tool upgrade tinysanta
+uv tool uninstall tinysanta
+```
+
+### How to run in Python
+
+After installing (`uv tool install tinysanta` or `pip install tinysanta`), the Python package provides
+both a `tinysanta` command and a module you can run directly:
+
+```bash
+tinysanta greet                                  # installed console script
+python -m tinysanta greet                        # same, via the Python module
+uv run --with tinysanta python -m tinysanta tour # no permanent install, via uv
+```
+
+From a checkout of this repository:
+
+```bash
+cd python
+uv run tinysanta                    # uv creates a venv and installs the local package
+uv run python -m tinysanta greet
+uv run python -m unittest discover tests
+```
 
 ## What you can do
 
@@ -77,15 +124,20 @@ node/                     the npm package
 ## Develop and release
 
 ```bash
-cd python && PYTHONPATH=src python -m unittest discover tests
+cd python && uv run python -m unittest discover tests
 cd node && npm test
 ```
 
 To release, raise the version in `python/src/tinysanta/__init__.py` and `node/package.json`, then:
 
 ```bash
-cd python && python -m pip install build twine && python -m build && python -m twine upload dist/*
+cd python && uv build && uv publish
 cd node && npm login && npm publish
 ```
+
+`uv build` writes the wheel and sdist to `python/dist/`. Set `UV_PUBLISH_TOKEN` to a PyPI API token
+before `uv publish` (on Windows PowerShell: `$env:UV_PUBLISH_TOKEN = "pypi-..."`). To try a release
+first, upload to TestPyPI with `uv publish --publish-url https://test.pypi.org/legacy/`. If you prefer
+pip/twine, use `python -m pip install build twine && python -m build && python -m twine upload dist/*`.
 
 MIT licensed. The melodies and words are traditional and in the public domain; the pixel art is original.
