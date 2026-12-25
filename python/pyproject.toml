@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tinysanta"
+dynamic = ["version"]
+description = "Christmas in your terminal: snow, Santa, a crackling fire, northern lights and carols, in pixel art, realistic or ASCII style. Zero dependencies."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Harsh Rajiv Jain" }]
+requires-python = ">=3.8"
+keywords = ["christmas", "terminal", "tui", "snow", "santa", "pixel-art", "screensaver", "cli"]
+classifiers = [
+  "Environment :: Console",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: Games/Entertainment",
+  "Topic :: Terminals",
+]
+
+[project.urls]
+Homepage = "https://github.com/Dark-Knight499/tiny-santa"
+Issues = "https://github.com/Dark-Knight499/tiny-santa/issues"
+
+[project.scripts]
+tinysanta = "tinysanta.cli:main"
+
+[tool.hatch.version]
+path = "src/tinysanta/__init__.py"

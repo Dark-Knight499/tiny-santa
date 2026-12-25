@@ -1,0 +1,16 @@
+{
+  "name": "tinysanta",
+  "version": "0.1.0",
+  "description": "Christmas in your terminal: snow, Santa, a crackling fire, northern lights and carols, in pixel art, realistic or ASCII style. Zero dependencies.",
+  "bin": { "tinysanta": "bin/tinysanta.js" },
+  "main": "src/app.js",
+  "files": ["bin", "src", "README.md", "LICENSE"],
+  "engines": { "node": ">=16" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["christmas", "terminal", "tui", "snow", "santa", "ascii", "pixel-art", "screensaver", "cli"],
+  "author": "Harsh Rajiv Jain",
+  "license": "MIT",
+  "homepage": "https://github.com/Dark-Knight499/tiny-santa#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/Dark-Knight499/tiny-santa.git" },
+  "bugs": { "url": "https://github.com/Dark-Knight499/tiny-santa/issues" }
+}
